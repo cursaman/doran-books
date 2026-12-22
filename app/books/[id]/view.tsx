@@ -18,8 +18,8 @@ export default function BookView({book,query,page}:{book:Book;query:string;page:
       {page?<section className="reader">
         <div className="flex items-center justify-between"><Back href={detail} label={book.title}/><span>{page} / {total}쪽</span></div>
         <div className="spread">
-          <Cover book={book}/>
-          <p aria-live="polite">{book.pages[page-1]}</p>
+          <Cover book={book} page={page}/>
+          <p aria-live="polite">{book.pages[page-1].text}</p>
         </div>
         <div className="flex items-center justify-between">
           <Link replace scroll={false} className="back flex items-center" href={page===1?detail:url(page-1)}><ChevronLeft/>{page===1?"책 소개":"이전 쪽"}</Link>

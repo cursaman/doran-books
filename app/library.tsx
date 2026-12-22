@@ -8,9 +8,12 @@ export type Book = typeof books[number];
 export function Brand(){
   return <Link className="brand flex items-center gap-2" href="/"><span aria-hidden/>도란책방</Link>;
 }
-export function Cover({book}:{book:Book}) {
-  const pos = (book.cover%3)*50 + "% " + Math.floor(book.cover/3)*100 + "%";
-  return <div className="cover" aria-hidden style={{backgroundPosition:pos}}/>;
+export function Cover({book,page=0}:{book:Book;page?:number}) {
+  const scene=book.pages[page-1];
+  const index=scene?page-1:book.cover;
+  const pos = (index%3)*50 + "% " + Math.floor(index/3)*100 + "%";
+  return <div className="cover" role={scene?"img":undefined} aria-label={scene?.alt} aria-hidden={!scene}
+    style={{backgroundPosition:pos,backgroundImage:scene?"url(/"+book.id+".webp)":undefined}}/>;
 }
 export function Badge({level}:{level:number}){
   return <span className="badge" data-level={level}>{level}단계</span>
