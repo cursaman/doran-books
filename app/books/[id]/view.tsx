@@ -17,7 +17,7 @@ export default function BookView({book,query,page}:{book:Book;query:string;page:
     <main className="wrap">
       {page?<section className="reader">
         <div className="flex items-center justify-between"><Back href={detail} label={book.title}/><span>{page} / {total}쪽</span></div>
-        <div className="spread">
+        <div className="spread" data-level={book.level}>
           <Cover book={book} page={page}/>
           <p aria-live="polite">{book.pages[page-1].text}</p>
         </div>
